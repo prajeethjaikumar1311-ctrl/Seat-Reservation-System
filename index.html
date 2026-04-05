@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Seat Reservation</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>Seat Reservation System</h1>
+
+<div class="seats">
+{% for seat, status in seats.items() %}
+<div class="seat {{status}}">
+<p>{{seat}}</p>
+
+{% if status == "available" %}
+<a href="/book/{{seat}}">Book</a>
+{% else %}
+<a href="/cancel/{{seat}}">Cancel</a>
+{% endif %}
+
+</div>
+{% endfor %}
+</div>
+
+</body>
+</html>
